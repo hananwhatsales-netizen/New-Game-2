@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yes No Game</title>
+
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    background:#ffd1dc;
+    font-family:Arial, sans-serif;
+  }
+
+  .card{
+    background:#fff6f8;
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    width:90%;
+    max-width:600px;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+  }
+
+  .sticker{
+    font-size:70px;
+    margin-bottom:10px;
+  }
+
+  h1{
+    font-size:22px;
+    margin-bottom:20px;
+  }
+
+  .arena{
+    position:relative;
+    height:140px;
+  }
+
+  button{
+    padding:12px 20px;
+    margin:8px;
+    font-size:15px;
+    font-weight:bold;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    background:#fff;
+    box-shadow:0 6px 14px rgba(0,0,0,.15);
+  }
+
+  button.runaway{
+    position:absolute;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="sticker" id="sticker">🙂</div>
+  <h1 id="title"></h1>
+
+  <div class="arena" id="arena">
+    <button id="btn1"></button>
+    <button id="btn2"></button>
+  </div>
+</div>
+
+<script>
+const screens = {
+  1:{ sticker:"🙂", title:"Hi Hafsa! Kaisi ho?",
+      buttons:[["Theek",2],["Behtareen",2]] },
+
+  2:{ sticker:"😏", title:"Good, tumhari tabiyat toh theek hi hoti hai, tum bandi kharab ho bas.",
+      buttons:[["100% shi kah rahay",3],["200% shi kah rahay",3]] },
+
+  3:{ sticker:"⏰", title:"Acha yeh batao kal kitny bajay aogi?",
+      buttons:[["10 bajay",4],["Half day per",4]] },
+
+  4:{ sticker:"🎂", title:"Mera Cake banaya?",
+      buttons:[["Yes","4Y"],["No","4N"]] },
+
+  "4N":{ sticker:"😑", title:"Mar jaogi mere hathon",
+      buttons:[["Sorry",5]] },
+
+  "4Y":{ sticker:"🙂", title:"Good Girl, that's what I expect from you.",
+      buttons:[["Acha",5]] },
+
+  5:{ sticker:"😐", title:"Yar aj bad scene hua",
+      buttons:[["Kya hua",6]] },
+
+  6:{ sticker:"😔", title:"Yar office agya tha subah hi but mujhey yad bhi nahi tha Dado ki barsi thi aj. Sab aye hue thy main nahi tha bas. Calls bhi aye but phir main gya hi nhi.",
+      buttons:[["Jana chahye tha",7],["Its ok",7]] },
+
+  7:{ sticker:"😶", title:"Acha yeh batao mar kab rahi ho?",
+      buttons:[["Mere say pehlay",8],["Mere Baad",8]] },
+
+  8:{ sticker:"🚪", title:"Arey ab jao na, kya karogi?",
+      buttons:[["Han, Chali jati hun","8A"],["Bachay karnay hain","8B"]] },
+
+  "8A":{ sticker:"😕", title:"Aby nhi yar, abhi nhi jao, dil nahi lagay ga mera. Or mujhey abhi upr ana nhi hai tumharay peechay.",
+      buttons:[["Chalo, tum kahtay toh ruk jati hun",9]] },
+
+  "8B":{ sticker:"🚗", title:"Chalo Ao, Line Park wait kar raha hun",
+      buttons:[["Chalo, Arahi","8B2"]] },
+
+  "8B2":{ sticker:"😏", title:"Chal gandi, main nhi araha.",
+      buttons:[["Ao na",9]] },
+
+  9:{ sticker:"👋", title:"Chalo Ok, Kal Milty hain, abhi buhut say kaam rahtay hain, jana parayga, Bye",
+      buttons:[["Goodbye","RUN"],["Heartful Goodbye",10]] },
+
+  10:{ sticker:"😌", title:"Mujhey pata tha, Buhut chaalo cheez ho.",
+      buttons:[["woh toh main hun",11]] },
+
+  11:{ sticker:"🙂", title:"Chalo Bye, Baad mian baat hoti.",
+      buttons:[["❤️","END"]] }
+};
+
+let current = 1;
+const sticker = document.getElementById("sticker");
+const title = document.getElementById("title");
+const btn1 = document.getElementById("btn1");
+const btn2 = document.getElementById("btn2");
+const arena = document.getElementById("arena");
+
+function render(){
+  const s = screens[current];
+  sticker.textContent = s.sticker;
+  title.textContent = s.title;
+
+  btn1.style.display = "none";
+  btn2.style.display = "none";
+  btn1.classList.remove("runaway");
+
+  s.buttons.forEach((b,i)=>{
+    const btn = i===0 ? btn1 : btn2;
+    btn.style.display="inline-block";
+    btn.textContent = b[0];
+    btn.onclick = ()=>{
+      if(b[1]==="RUN"){
+        btn.classList.add("runaway");
+        btn.style.left = Math.random()*200+"px";
+        btn.style.top = Math.random()*80+"px";
+        return;
+      }
+      if(b[1]==="END"){
+        title.textContent="Game khatam.";
+        btn1.style.display="none";
+        btn2.style.display="none";
+        return;
+      }
+      current = b[1];
+      render();
+    };
+  });
+}
+
+render();
+</script>
+
+</body>
+</html>
